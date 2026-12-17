@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Doctor AI Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>☁️ Cloud Doctor AI</h1>
+        <p>Real-Time AWS EC2 Monitoring Dashboard</p>
+    </header>
+
+    <main>
+        <section class="summary">
+            <div class="card">
+                <h3>Total Instances</h3>
+                <p id="totalInstances">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Healthy</h3>
+                <p id="healthyCount">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Warning</h3>
+                <p id="warningCount">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Critical</h3>
+                <p id="criticalCount">0</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>EC2 Instance Monitoring</h2>
+            <div id="instancesContainer" class="instances">
+                Loading instances...
+            </div>
+        </section>
+
+        <section>
+            <h2>Monitoring History</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Instance ID</th>
+                            <th>CPU Usage</th>
+                            <th>Status</th>
+                            <th>Mode</th>
+                            <th>Alert Sent</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTable">
+                        <tr>
+                            <td colspan="6">Loading history...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <button id="refreshBtn">Refresh Dashboard</button>
+        <p id="lastUpdated">Last updated: --</p>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
