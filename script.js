@@ -11,8 +11,6 @@ async function loadDashboard() {
         refreshBtn.disabled = true;
         refreshBtn.textContent = "Loading...";
 
-        console.log("Connecting to Cloud Doctor API...");
-
         const response = await fetch(API_URL, {
             method: "GET",
             headers: {
@@ -20,40 +18,30 @@ async function loadDashboard() {
             }
         });
 
-        console.log("API HTTP Status:", response.status);
-
         if (!response.ok) {
             throw new Error(`API Error: ${response.status}`);
         }
 
         const apiData = await response.json();
 
-        console.log("Raw API Response:", apiData);
-
-        // Handle different API response formats
         let dashboardData;
 
         if (Array.isArray(apiData)) {
             dashboardData = apiData;
-
         } else if (typeof apiData.body === "string") {
             dashboardData = JSON.parse(apiData.body);
-
         } else if (apiData.body) {
             dashboardData = apiData.body;
-
         } else {
             throw new Error("Unexpected API response format");
         }
 
-        // Validate dashboard data
         if (!Array.isArray(dashboardData)) {
             throw new Error("Dashboard data is not an array");
         }
 
         console.log("Dashboard Data:", dashboardData);
 
-        // Update dashboard sections
         updateSummary(dashboardData);
         displayInstances(dashboardData);
         displayHistory(dashboardData);
@@ -68,7 +56,7 @@ async function loadDashboard() {
             "Unable to load dashboard data: " + error.message;
 
         historyTable.innerHTML =
-            `<tr><td colspan="6">Unable to load monitoring history.</td></tr>`;
+            `<tr><td colspan="7">Unable to load monitoring history.</td></tr>`;
 
     } finally {
         refreshBtn.disabled = false;
@@ -85,18 +73,9 @@ function updateSummary(data) {
     let critical = 0;
 
     data.forEach(instance => {
-
-        if (instance.status === "HEALTHY") {
-            healthy++;
-        }
-
-        if (instance.status === "WARNING") {
-            warning++;
-        }
-
-        if (instance.status === "CRITICAL") {
-            critical++;
-        }
+        if (instance.status === "HEALTHY") healthy++;
+        if (instance.status === "WARNING") warning++;
+        if (instance.status === "CRITICAL") critical++;
     });
 
     document.getElementById("totalInstances").textContent = data.length;
@@ -110,22 +89,30 @@ function updateSummary(data) {
 function displayInstances(data) {
 
     const container = document.getElementById("instancesContainer");
-
     container.innerHTML = "";
 
     data.forEach(instance => {
 
         const status = instance.status || "NO_DATA";
-        const statusClass = status.toLowerCase();
 
         const card = document.createElement("div");
         card.className = "instance-card";
 
         const heading = document.createElement("h3");
-        heading.textContent = "EC2 Instance";
+        heading.textContent =
+            instance.instance_name || "Unnamed Instance";
 
         const id = document.createElement("p");
-        id.textContent = "Instance ID: " + instance.instance_id;
+        id.textContent =
+            "Instance ID: " + (instance.instance_id || "N/A");
+
+        const ip = document.createElement("p");
+        ip.textContent =
+            "Private IP: " + (instance.private_ip || "N/A");
+
+        const state = document.createElement("p");
+        state.textContent =
+            "Instance State: " + (instance.instance_state || "N/A");
 
         const cpu = document.createElement("p");
         cpu.textContent =
@@ -135,7 +122,7 @@ function displayInstances(data) {
                 : "N/A");
 
         const statusElement = document.createElement("span");
-        statusElement.className = "status " + statusClass;
+        statusElement.className = "status " + status.toLowerCase();
         statusElement.textContent = status;
 
         const mode = document.createElement("p");
@@ -145,13 +132,23 @@ function displayInstances(data) {
         alert.textContent =
             "Alert Sent: " + (instance.alert_sent ? "Yes" : "No");
 
+        const updated = document.createElement("p");
+        updated.textContent =
+            "Last Updated: " +
+            (instance.last_updated
+                ? new Date(instance.last_updated).toLocaleString()
+                : "N/A");
+
         card.append(
             heading,
             id,
+            ip,
+            state,
             cpu,
             statusElement,
             mode,
-            alert
+            alert,
+            updated
         );
 
         container.appendChild(card);
@@ -163,19 +160,17 @@ function displayInstances(data) {
 function displayHistory(data) {
 
     const table = document.getElementById("historyTable");
-
     table.innerHTML = "";
 
     const allRecords = data.flatMap(instance =>
-
         (instance.history || []).map(record => ({
             ...record,
-            instance_id: instance.instance_id
+            instance_id: instance.instance_id,
+            instance_name:
+                record.instance_name || instance.instance_name
         }))
-
     );
 
-    // Sort newest records first
     allRecords.sort((a, b) =>
         new Date(b.alert_time) - new Date(a.alert_time)
     );
@@ -185,7 +180,8 @@ function displayHistory(data) {
         const row = document.createElement("tr");
 
         const values = [
-            record.instance_id,
+            record.instance_name || "Unnamed Instance",
+            record.instance_id || "N/A",
             record.cpu_usage !== undefined
                 ? record.cpu_usage + "%"
                 : "N/A",
@@ -198,11 +194,8 @@ function displayHistory(data) {
         ];
 
         values.forEach(value => {
-
             const cell = document.createElement("td");
-
             cell.textContent = value;
-
             row.appendChild(cell);
         });
 
@@ -210,9 +203,8 @@ function displayHistory(data) {
     });
 
     if (allRecords.length === 0) {
-
         table.innerHTML =
-            `<tr><td colspan="6">No monitoring history available.</td></tr>`;
+            `<tr><td colspan="7">No monitoring history available.</td></tr>`;
     }
 }
 
