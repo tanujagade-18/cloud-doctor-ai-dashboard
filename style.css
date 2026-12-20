@@ -1,4 +1,21 @@
 
+/* =====================================
+   CLOUD DOCTOR - DASHBOARD STYLES
+===================================== */
+
+:root {
+    --bg: #0b1220;
+    --panel: #151f32;
+    --panel-light: #1e2b40;
+    --border: #2d3b52;
+    --primary: #38bdf8;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --green: #4ade80;
+    --yellow: #facc15;
+    --red: #f87171;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -6,43 +23,51 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #0f172a;
-    color: #f8fafc;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
     padding: 25px;
+    line-height: 1.6;
 }
 
 header {
+    max-width: 1250px;
+    margin: 0 auto 35px;
+    padding: 35px 25px;
     text-align: center;
-    padding: 30px;
-    background: #1e293b;
-    border-radius: 12px;
-    margin-bottom: 30px;
+    background: linear-gradient(135deg, #172b46, #1e293b);
+    border: 1px solid var(--border);
+    border-radius: 16px;
 }
 
 header h1 {
+    color: var(--primary);
     font-size: 32px;
-    color: #38bdf8;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
 }
 
 header p {
-    color: #cbd5e1;
+    color: var(--muted);
+    font-size: 15px;
 }
 
 main {
-    max-width: 1200px;
+    max-width: 1250px;
     margin: auto;
 }
 
 section {
-    margin-bottom: 35px;
+    margin-bottom: 38px;
 }
 
 h2 {
+    color: var(--primary);
+    font-size: 22px;
     margin-bottom: 18px;
-    color: #38bdf8;
 }
+
+/* SUMMARY CARDS */
 
 .summary {
     display: grid;
@@ -51,110 +76,173 @@ h2 {
 }
 
 .card {
-    background: #1e293b;
-    padding: 25px;
-    border-radius: 12px;
+    background: var(--panel);
+    padding: 25px 18px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
     text-align: center;
-    border: 1px solid #334155;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
 }
 
 .card h3 {
-    color: #cbd5e1;
-    font-size: 16px;
-    margin-bottom: 15px;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 12px;
 }
 
 .card p {
-    font-size: 32px;
-    font-weight: bold;
+    font-size: 34px;
+    font-weight: 700;
 }
+
+/* INSTANCE CARDS */
 
 .instances {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
 }
 
 .instance-card {
-    background: #1e293b;
-    padding: 22px;
-    border-radius: 12px;
-    border: 1px solid #334155;
-}
-
-.instance-card p {
-    margin-top: 12px;
-    color: #cbd5e1;
+    background: var(--panel);
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, transform 0.2s;
     overflow-wrap: anywhere;
 }
 
+.instance-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.instance-card h3 {
+    color: var(--primary);
+    font-size: 20px;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+.instance-card p {
+    margin-top: 11px;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+/* STATUS BADGES */
+
 .status {
     display: inline-block;
-    padding: 6px 12px;
+    padding: 5px 14px;
     border-radius: 20px;
-    font-weight: bold;
-    margin-top: 12px;
+    font-weight: 700;
+    font-size: 12px;
+    margin-top: 14px;
+    background: #334155;
 }
 
-.healthy {
-    color: #4ade80;
+.status.healthy {
+    color: var(--green);
+    background: #14532d33;
+    border: 1px solid #166534;
 }
 
-.warning {
-    color: #facc15;
+.status.warning {
+    color: var(--yellow);
+    background: #713f1233;
+    border: 1px solid #854d0e;
 }
 
-.critical {
-    color: #f87171;
+.status.critical {
+    color: var(--red);
+    background: #7f1d1d33;
+    border: 1px solid #991b1b;
 }
+
+/* MONITORING HISTORY TABLE */
 
 .table-container {
     overflow-x: auto;
-    background: #1e293b;
-    border-radius: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 750px;
+    min-width: 900px;
 }
 
 th, td {
-    padding: 15px;
+    padding: 15px 16px;
     text-align: left;
-    border-bottom: 1px solid #334155;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
 }
 
 th {
-    color: #38bdf8;
-    background: #1e293b;
+    color: var(--primary);
+    background: var(--panel-light);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 td {
     color: #cbd5e1;
+    font-size: 13px;
 }
+
+tbody tr:hover {
+    background: #1e293b;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* REFRESH BUTTON */
 
 button {
     background: #0284c7;
     color: white;
     border: none;
-    padding: 12px 22px;
-    border-radius: 8px;
+    padding: 13px 24px;
+    border-radius: 9px;
     cursor: pointer;
-    font-size: 15px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.2s;
 }
 
 button:hover {
     background: #0369a1;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
 }
 
 #lastUpdated {
     margin-top: 15px;
-    color: #94a3b8;
+    color: var(--muted);
+    font-size: 13px;
 }
 
-@media (max-width: 768px) {
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
     .summary {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -164,8 +252,33 @@ button:hover {
     }
 }
 
-@media (max-width: 450px) {
+@media (max-width: 550px) {
+    body {
+        padding: 14px;
+    }
+
+    header {
+        padding: 25px 15px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
     .summary {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .card {
+        padding: 18px 10px;
+    }
+
+    .card p {
+        font-size: 27px;
+    }
+
+    h2 {
+        font-size: 19px;
     }
 }
