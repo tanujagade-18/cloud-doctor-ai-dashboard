@@ -281,3 +281,20 @@ This hands-on project provided practical experience with:
 - SNS email alert notifications.
 - DynamoDB data storage and cooldown logic.
 - EventBridge scheduled automation.
+
+
+## 📸 Project Screenshots
+
+Screenshots documenting the AWS infrastructure, monitoring configuration, serverless backend, dashboard, and CI/CD deployment are available below.
+
+| Section | Documentation |
+|---|---|
+| EC2 Infrastructure | [View EC2 Screenshots](screenshots/01-ec2/) |
+| CloudWatch Monitoring | [View CloudWatch Screenshots](screenshots/02-cloudwatch/) |
+| AWS Lambda | [View Lambda Screenshots](screenshots/03-lambda/) |
+| SNS Notifications | [View SNS Screenshots](screenshots/04-sns/) |
+| DynamoDB | [View DynamoDB Screenshots](screenshots/05-dynamodb/) |
+| EventBridge Scheduler | [View EventBridge Screenshots](screenshots/06-eventbridge/) |
+| API Gateway | [View API Gateway Screenshots](screenshots/07-api-gateway/) |
+| Live Dashboard | [View Dashboard Screenshots](screenshots/08-dashboard/) |
+| GitHub Actions CI/CD | [View CI/CD Screenshots](screenshots/09-github-actions/)
